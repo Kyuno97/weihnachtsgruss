@@ -15,6 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#072a33">
 <style>
+@font-face{font-family:Grandstander;font-weight:600;font-display:swap;src:url(fonts/balsamiq-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(fonts/balsamiq-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-cyr-500.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-cyr-700.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Grandstander;font-weight:600;font-display:swap;src:url(fonts/grandstander-600.woff2) format('woff2')}
 @font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(fonts/grandstander-800.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-500.woff2) format('woff2')}
@@ -34,6 +38,9 @@ button,input,select,.wa{font:inherit;min-height:48px;border-radius:12px}
 #scene{container-type:size;position:relative;height:min(100svh,920px);min-height:680px;overflow:hidden;background:#072a33}
 #bg,.cv,.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #moon{position:absolute;top:18px;right:max(18px,calc(50% - 420px));width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 38%,#efdcae 0 6px,#0000 7px),radial-gradient(circle at 66% 64%,#efdcae 0 4px,#0000 5px),#fff3cf;box-shadow:0 0 0 14px #fff3cf14,0 0 0 30px #fff3cf0d}
+#ton{position:absolute;z-index:6;left:max(14px,calc(50% - 420px));top:16px;width:48px;height:48px;padding:11px;border:0;border-radius:50%;background:#0d3f43;color:var(--gold);cursor:pointer}#ton svg{display:block}#ton .x{display:none}#ton.aus{color:#a9c6c8}#ton.aus .x{display:block}
+html[lang=ru] .de,html[lang=de] .ru{display:none}
+#lang{display:flex;gap:4px;padding:4px;border-radius:14px;background:#08292d}#lang button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--snow);font-weight:700;cursor:pointer}#lang [aria-pressed=true]{background:var(--snow);color:#08292d}
 #s2{opacity:0;transition:opacity 2.5s}.fin #s2{opacity:1}
 #ground{position:absolute;left:-12%;right:-12%;bottom:-50px;height:236px;background:linear-gradient(#fff,#d5eaea);border-radius:50% 50% 0 0/30% 30% 0 0}
 #box{position:absolute;z-index:2;left:50%;bottom:120px;width:min(94cqw,calc(100cqh - 440px),420px);aspect-ratio:1;transform:translateX(-50%);pointer-events:none}
@@ -62,7 +69,7 @@ button,input,select,.wa{font:inherit;min-height:48px;border-radius:12px}
 h1{font-size:clamp(32px,8.6vw,50px);font-weight:800}
 #msg{margin:8px auto 0;max-width:25em}#from{margin:6px 0 0}
 #name{font:800 clamp(30px,8.4vw,44px)/1.1 Grandstander,Nunito,sans-serif;color:var(--gold);margin:0;overflow-wrap:anywhere}
-#f{position:absolute;z-index:6;left:50%;top:84px;transform:translateX(-50%);width:min(calc(100% - 32px),420px);display:grid;gap:10px;padding:18px 20px 18px;border-radius:20px;background:#0d3f43;box-shadow:0 14px 40px #04191c99}
+#f{position:absolute;z-index:6;left:50%;top:76px;transform:translateX(-50%);width:min(calc(100% - 32px),420px);display:grid;gap:8px;padding:14px 20px 16px;border-radius:20px;background:#0d3f43;box-shadow:0 14px 40px #04191c99}
 h2{font-size:28px;font-weight:800}
 label{display:grid;gap:4px;font-weight:700}
 input,select{width:100%;border:0;background:var(--snow);color:#08292d;padding:0 14px;font-size:17px}
@@ -79,13 +86,18 @@ footer{padding:16px;text-align:center;font-size:14px}footer p{margin:0 auto 10px
 <svg id="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#072a33"/><stop offset=".6" stop-color="#1b666b"/></linearGradient>
 <symbol id="fir" viewBox="0 0 100 150"><path d="M44 128h12v22H44z" fill="#4d2f25"/><path d="M50 60Q68 100 96 130Q50 144 4 130Q32 100 50 60Z" fill="#0f5140"/><path d="M50 32Q66 66 86 92Q50 104 14 92Q34 66 50 32Z" fill="#146350"/><path d="M50 4Q62 34 76 54Q50 64 24 54Q38 34 50 4Z" fill="#1a7560"/><path d="M50 4Q60 28 68 43Q58 36 52 44Q44 34 32 43Q42 26 50 4ZM22 82Q30 72 35 63Q42 74 50 66Q60 76 66 64Q71 74 78 82Q86 96 64 90Q52 100 40 90Q14 98 22 82ZM12 121Q22 111 28 101Q38 113 50 104Q62 114 72 101Q79 112 88 121Q98 136 72 128Q50 140 30 128Q2 136 12 121Z" fill="#f4fbfa"/></symbol>
-<symbol id="haus" viewBox="0 0 90 70"><path d="M12 32h66v38H12z" fill="#7b3a35"/><path d="M62 4h11v22H62z" fill="#552725"/><path d="M45 2L88 36H2Z" fill="#f4fbfa"/><path d="M22 42h15v15H22zM52 42h15v15H52z" fill="#ffd66b"/><path d="M29 42v15M22 49h15M59 42v15M52 49h15" stroke="#7b3a35" stroke-width="2"/></symbol></defs>
+<symbol id="fach" viewBox="0 0 90 80"><path d="M60 6h10v24H60z" fill="#7a3b30"/><path d="M12 78V36L45 8l33 28v42z" fill="#f5e6ca"/><path d="M13.500 78V37M76.500 78V37M12 58h66M12 38h66M36 38v40M54 38v40M45 10v28M30 24h30M14 58l22-20M76 58L54 38M12 76.500h66" fill="none" stroke="#5e3521" stroke-width="3.400"/><path d="M19 62h12v11H19zM59 62h12v11H59zM39 43h12v11H39z" fill="#ffd66b" stroke="#5e3521" stroke-width="2"/><path d="M38 60h14v17H38z" fill="#a5333a"/><path d="M4 42L45 7l41 35" fill="none" stroke="#f4fbfa" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="dorfkirche" viewBox="0 0 80 120"><path d="M40 76h36v42H40z" fill="#efe0c8"/><path d="M34 80l8-20h28l10 20z" fill="#f4fbfa"/><path d="M14 54h28v64H14z" fill="#f8ecd8"/><path d="M34 54h8v64h-8z" fill="#dcc9ab"/><path d="M10 56L28 12l18 44z" fill="#2f6470"/><path d="M28 12L10 56h9z" fill="#f4fbfa"/><path d="M28 1v13M23.500 5.500h9" stroke="#ffd66b" stroke-width="2.200"/><circle cx="28" cy="66" r="6" fill="#fff" stroke="#5e3521" stroke-width="1.600"/><path d="M28 66v-4M28 66h3" stroke="#5e3521" stroke-width="1.400"/><path d="M23 98v-9a5 5 0 0 1 10 0v9zM48 104V92a4 4 0 0 1 8 0v12zM62 104V92a4 4 0 0 1 8 0v12z" fill="#ffd66b"/></symbol>
+<symbol id="isba" viewBox="0 0 90 80"><path d="M62 8h9v22h-9z" fill="#e8ddd0"/><path d="M12 78V38L45 12l33 26v40z" fill="#9a5c33"/><path d="M12 46h66M12 54h66M12 62h66M12 70h66M22 32h46M32 24h26" stroke="#70401f" stroke-width="2"/><g fill="#c98a52" stroke="#70401f"><circle cx="12" cy="50" r="4"/><circle cx="12" cy="58" r="4"/><circle cx="12" cy="66" r="4"/><circle cx="12" cy="74" r="4"/><circle cx="78" cy="50" r="4"/><circle cx="78" cy="58" r="4"/><circle cx="78" cy="66" r="4"/><circle cx="78" cy="74" r="4"/></g><path d="M20 50h20v20H20zM50 50h20v20H50z" fill="#fff"/><path d="M19 50l11-8 11 8zM49 50l11-8 11 8zM40 34l5-6 5 6v6H40z" fill="#fff"/><path d="M20 52h4v16h-4zM36 52h4v16h-4zM50 52h4v16h-4zM66 52h4v16h-4z" fill="#2f86b5"/><path d="M25 53h10v14H25zM55 53h10v14H55zM43 33h4v5h-4z" fill="#ffd66b"/><path d="M30 53v14M60 53v14" stroke="#fff" stroke-width="1.500"/><path d="M10 45l5-1 2-5 5 0 2-5 5 0 2-5 5 0 2-5 5-1 2-4 2 4 5 1 2 5 5 0 2 5 5 0 2 5 5 0 2 5 5 1" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 42L45 9l41 33" fill="none" stroke="#f4fbfa" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="kuppel" viewBox="0 0 36 60"><path d="M18 1v14M13.500 5h9M15 11l6 2" stroke="#ffd66b" stroke-width="1.800" fill="none"/><path d="M18 13C19 23 32 26 32 38c0 7-4 10-6 14H10C8 48 4 45 4 38 4 26 17 23 18 13z"/><path d="M18 13C17 23 4 26 4 38c0 7 4 10 6 14h2C8 40 12 28 18 13z" fill="#fff" opacity=".6"/><path d="M10 52h16v8H10z" fill="#fff"/></symbol>
+<symbol id="zwiebel" viewBox="0 0 90 130"><path d="M8 82h74v46H8z" fill="#fff"/><path d="M60 82h22v46H60z" fill="#d6e6ea"/><path d="M34 56h22v30H34z" fill="#fff"/><path d="M49 56h7v30h-7z" fill="#d6e6ea"/><path d="M8 84q9-14 18 0 10-16 19-2 9-14 19 2 9-14 18 0v5H8z" fill="#7fb4cf"/><use href="#kuppel" x="26" y="0" width="38" height="63" fill="#e9b23c"/><use href="#kuppel" x="4" y="42" width="24" height="40" fill="#2f86b5"/><use href="#kuppel" x="62" y="42" width="24" height="40" fill="#2f86b5"/><path d="M36 128v-18a9 9 0 0 1 18 0v18z" fill="#8a4b2b"/><path d="M18 114v-10a4 4 0 0 1 8 0v10zM64 114v-10a4 4 0 0 1 8 0v10zM42 72v-7a3 3 0 0 1 6 0v7z" fill="#ffd66b"/></symbol></defs>
 <path fill="url(#sky)" d="M-2400 0h5200v800H-2400z"/><g id="land"><g id="s1" fill="#fff"></g><g id="s2" fill="#fff"></g>
 <path d="M0 450Q90 360 190 430T400 395V800H0Z" fill="#33797d"/><path d="M0 530Q120 440 230 505T400 475H402V800H-2V530Z" fill="#7dbcbc"/>
 <g id="wald"></g>
-<use href="#haus" x="8" y="492" width="88" height="69"/><use href="#haus" x="312" y="470" width="80" height="62"/>
+<g id="dorf"></g>
 <path d="M0 580Q100 530 200 570T400 545H404V800H-4V580Z" fill="#c4e2e1"/></g><g id="copies"></g></svg>
 <div id="moon" aria-hidden="true"></div>
+<button id="ton"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12" /><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="17.500" cy="16" r="2.500" fill="currentColor"/><path class="x" d="M3 3l18 18"/></svg></button>
 <div id="ground"></div>
 <canvas class="cv" id="b0" aria-hidden="true"></canvas>
 <div id="box"><svg id="tree" viewBox="0 0 300 300" role="img" aria-label="Weihnachtsbaum im Schnee">
@@ -106,40 +118,49 @@ footer{padding:16px;text-align:center;font-size:14px}footer p{margin:0 auto 10px
 <div id="man" aria-hidden="true"><svg viewBox="0 0 120 170"><ellipse cx="60" cy="160" rx="54" ry="8" fill="#a9cfd0"/>
 <path d="M36 112L6 84M17 94L5 97M14 91L15 78M84 112L114 84M103 94l12 3M106 91l-1-13" stroke="#5b3a2b" stroke-width="4.500" stroke-linecap="round"/>
 <circle cx="60" cy="122" r="40" fill="#fff"/><path d="M60 162a40 40 0 0 0 34-61q-4 40-60 51a40 40 0 0 0 26 10z" fill="#cfe4e6"/><circle cx="60" cy="64" r="27" fill="#fff"/>
-<path d="M36 82q24 14 48 0v11q-24 13-48 0zM72 90l14 34-13 4-9-34z" fill="#c8293a"/><path d="M36 42h48v7H36zM43 12h34v32H43z" fill="#1d2c30"/><path d="M43 33h34v8H43z" fill="#c8293a"/>
+<path d="M36 82q24 14 48 0v11q-24 13-48 0zM72 90l14 34-13 4-9-34z" fill="#c8293a"/><g class="de"><path d="M36 42h48v7H36zM43 12h34v32H43z" fill="#1d2c30"/><path d="M43 33h34v8H43z" fill="#c8293a"/></g><g class="ru"><path d="M36 46Q34 18 60 18t24 28z" fill="#6b4a35"/><ellipse cx="33" cy="60" rx="8" ry="16" fill="#8d6547"/><ellipse cx="87" cy="60" rx="8" ry="16" fill="#8d6547"/><rect x="30" y="34" width="60" height="16" rx="8" fill="#b98d68"/></g>
 <circle cx="51" cy="60" r="3.500"/><circle cx="69" cy="60" r="3.500"/><path d="M58 65l26 6-26 4z" fill="#f08a3c"/><circle cx="58" cy="114" r="3.500"/><circle cx="58" cy="130" r="3.500"/></svg></div>
 <button id="star" aria-label="Stern antippen" hidden><svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="gg"><stop stop-color="#fff3b8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd66b" stop-opacity=".45"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs><circle id="glow" r="46" fill="url(#gg)"/><g id="spin"><path id="sp" fill="#ffd66b" stroke="#ffd66b" stroke-width="5" stroke-linejoin="round"/><path id="sh" fill="#f2b233"/></g></svg></button>
 <div class="snow" id="snow1" aria-hidden="true"></div><div class="snow" id="snow2" aria-hidden="true"></div>
 <div id="text" aria-live="polite"><p id="hint" class="off"></p>
 <div id="greet"><h1 id="hi"></h1><p id="msg"></p><p id="from">Alles Liebe,</p><p id="name"></p></div></div>
 <form id="f">
-<h2>Wie heißt du?</h2>
-<label>Dein Name<input id="me" maxlength="30" autocomplete="off" placeholder="Dein Vorname"></label>
-<label>Für wen? (optional)<input id="to" maxlength="30" autocomplete="off" placeholder="z. B. Mama"></label>
-<label>Gruß<select id="txt"></select></label>
-<label>Leuchtspur<select id="spur"><option value="x">Sternenstaub (neu)</option><option value="a">Lichtband (bisher)</option></select></label>
-<p id="err" role="alert" hidden>Trag bitte zuerst deinen Namen ein.</p>
-<button class="wa" id="go">Animation erstellen</button>
+<div id="lang" role="group" aria-label="Sprache / Язык"><button type="button" data-l="de" lang="de">Deutsch</button><button type="button" data-l="ru" lang="ru">Русский</button></div>
+<h2 data-t="q">Wie heißt du?</h2>
+<label><span data-t="me">Dein Name</span><input id="me" maxlength="30" autocomplete="off" placeholder="Dein Vorname"></label>
+<label><span data-t="to">Für wen? (optional)</span><input id="to" maxlength="30" autocomplete="off" placeholder="z. B. Mama"></label>
+<label><span data-t="gr">Gruß</span><select id="txt"></select></label>
+<label><span data-t="sp">Leuchtspur</span><select id="spur"><option value="x" data-t="s1">Sternenstaub</option><option value="a" data-t="s2">Lichtband</option></select></label>
+<p id="err" role="alert" data-t="err" hidden>Trag bitte zuerst deinen Namen ein.</p>
+<button class="wa" id="go" data-t="go">Animation erstellen</button>
 </form>
 <div id="acts" hidden>
-<div class="two"><a class="wa" id="wa" target="_blank" rel="noopener">Per WhatsApp verschicken</a><button class="wa" id="new">Für jemand anderen erstellen</button></div>
-<button class="wa" id="own">Eigenen Gruß erstellen</button>
-<div><button id="copy">Link kopieren</button><button id="again">Noch einmal</button><button id="edit">Ändern</button></div>
+<div class="two"><a class="wa" id="wa" target="_blank" rel="noopener" data-t="wa">Per WhatsApp verschicken</a><button class="wa" id="new" data-t="neu">Für jemand anderen erstellen</button></div>
+<button class="wa" id="own" data-t="own">Eigenen Gruß erstellen</button>
+<div><button id="copy" data-t="copy">Link kopieren</button><button id="again" data-t="again">Noch einmal</button><button id="edit" data-t="edit">Ändern</button></div>
 </div>
 </section>
 </main>
-<footer><p id="link" hidden></p><p>Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 3.5 · Build 10</footer>
+<footer><p id="link" hidden></p><p data-t="foot">Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 4.0 · Build 12</footer>
 <script>
 {
-const BASE=location.protocol.startsWith('http')?location.origin+location.pathname:'https://kyuno97.github.io/weihnachtsgruss/';
-const T=['Ich wünsche dir ruhige Feiertage, gutes Essen und Zeit für die Menschen, die dir wichtig sind.','Ich wünsche euch allen ein gemütliches Fest und einen guten Rutsch ins neue Jahr!','Danke für die gute Zusammenarbeit. Schöne Feiertage und komm gut ins neue Jahr!','Lass es dir gut gehen, iss ein Plätzchen für mich mit und rutsch gut rüber!'];
-const N=['Ruhig und herzlich','Für die ganze Familie','Für Kollegen','Locker'];
+const ROOT=location.protocol.startsWith('http')?location.origin+location.pathname.replace(/[^/]*$/,''):'https://kyuno97.github.io/weihnachtsgruss/';
+const L={de:{T:['Ich wünsche dir ruhige Feiertage, gutes Essen und Zeit für die Menschen, die dir wichtig sind.','Ich wünsche euch allen ein gemütliches Fest und einen guten Rutsch ins neue Jahr!','Danke für die gute Zusammenarbeit. Schöne Feiertage und komm gut ins neue Jahr!','Lass es dir gut gehen, iss ein Plätzchen für mich mit und rutsch gut rüber!'],
+N:['Ruhig und herzlich','Für die ganze Familie','Für Kollegen','Locker'],G:['Alles Liebe,','Alles Liebe,','Viele Grüße,','Alles Liebe,'],
+hi:n=>n?`Frohe Weihnachten, ${n}!`:'Frohe Weihnachten!',h1:n=>n?`${n}, tippe auf den Stern im Schnee`:'Tippe auf den Stern im Schnee',h2:'Tippe noch einmal auf den Stern',msg:(n,u)=>`${n?`Hallo ${n}, h`:'H'}ier wartet ein Weihnachtsgruß auf dich: ${u}`,
+title:'Weihnachtsgruß',star:'Stern antippen',on:'Musik einschalten',off:'Musik ausschalten',pm:'Dein Vorname',pt:'z. B. Mama',ok:'Link kopiert',no:'Link steht unten',
+q:'Wie heißt du?',me:'Dein Name',to:'Für wen? (optional)',gr:'Gruß',sp:'Leuchtspur',s1:'Sternenstaub',s2:'Lichtband',err:'Trag bitte zuerst deinen Namen ein.',go:'Animation erstellen',wa:'Per WhatsApp verschicken',neu:'Für jemand anderen erstellen',own:'Eigenen Gruß erstellen',copy:'Link kopieren',again:'Noch einmal',edit:'Ändern',foot:'Die Namen stehen nur im Link, gespeichert wird nichts.'},
+ru:{T:['Желаю тебе спокойных праздников, вкусной еды и времени для самых близких людей.','Желаю всей вашей семье уютных праздников и счастливого Нового года!','Спасибо за отличную совместную работу! Хороших праздников и удачи в новом году!','Пусть всё будет хорошо! Съешь за меня печенье и весело встреть Новый год!'],
+N:['Спокойно и душевно','Для всей семьи','Для коллег','С юмором'],G:['С любовью,','С любовью,','С наилучшими пожеланиями,','С любовью,'],
+hi:n=>n?`С Рождеством, ${n}!`:'С Рождеством!',h1:n=>n?`${n}, нажми на звезду в снегу`:'Нажми на звезду в снегу',h2:'Нажми на звезду ещё раз',msg:(n,u)=>`Привет${n?`, ${n}`:''}! Здесь тебя ждёт рождественское поздравление: ${u}`,
+title:'Рождественское поздравление',star:'Нажать на звезду',on:'Включить музыку',off:'Выключить музыку',pm:'Имя',pt:'например, Мама',ok:'Скопировано',no:'Ссылка ниже',
+q:'Как тебя зовут?',me:'Твоё имя',to:'Для кого? (необязательно)',gr:'Поздравление',sp:'След звезды',s1:'Звёздная пыль',s2:'Световая лента',err:'Сначала введи своё имя.',go:'Создать анимацию',wa:'Отправить в WhatsApp',neu:'Создать для другого',own:'Создать своё поздравление',copy:'Копировать',again:'Ещё раз',edit:'Изменить',foot:'Имена есть только в ссылке, ничего не сохраняется.'}};
+let lang='de';
 const $=i=>document.getElementById(i),scene=$('scene'),star=$('star'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=i=>{const v=Math.sin(i*127.1+3)*43758.5;return v-Math.floor(v)},R=(a,b)=>a+Math.random()*(b-a);
 // Hash darf nur Buchstaben, Ziffern und Bindestriche enthalten
 const enc=s=>[...s].map(c=>/[A-Za-z0-9]/.test(c)?c:'-'+c.codePointAt(0).toString(16)+'-').join('');
 const dec=s=>s.replace(/-([0-9a-f]{1,6})-/g,(m,h)=>{const n=parseInt(h,16);return n<0x110000?String.fromCodePoint(n):''});
-$('txt').innerHTML=N.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
 
 // Stern: regelmäßig und exakt um 0/0, damit der Schein mittig sitzt
 const pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/5;return `${(Math.cos(a)*r).toFixed(2)} ${(Math.sin(a)*r).toFixed(2)}`},rr=i=>i%2?11:24;
@@ -171,6 +192,53 @@ const paint=dt=>{cx.forEach(c=>{c.clearRect(0,0,W,H);c.globalCompositeOperation=
 parts=parts.filter(p=>(p.a+=dt)<p.L);
 for(const p of parts){const c=cx[p.b?0:1],q=1-p.a/p.L;if(p.k){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??34)*dt;c.globalAlpha=q;const s=p.s*(.6+.4*Math.sin(p.a*18));c.fillStyle='#fff0b0';c.beginPath();if(p.k===2){c.globalAlpha=q*(p.b?.95:.5)*(.55+.45*Math.sin(p.a*p.f));c.arc(p.x,p.y,p.s*.24,0,7);c.fill();continue}c.moveTo(p.x,p.y-s);c.lineTo(p.x+s*.2,p.y-s*.2);c.lineTo(p.x+s,p.y);c.lineTo(p.x+s*.2,p.y+s*.2);c.lineTo(p.x,p.y+s);c.lineTo(p.x-s*.2,p.y+s*.2);c.lineTo(p.x-s,p.y);c.lineTo(p.x-s*.2,p.y-s*.2);c.fill()}else{const s=p.s*(.25+.75*q);c.globalAlpha=q*.42;c.drawImage(glow,p.x-s,p.y-s,s*2,s*2)}}};
 
+// Musik: Spieluhr, im Browser erzeugt. Melodien gemeinfrei (O Tannenbaum; Stille Nacht, F. X. Gruber 1818)
+const music=(()=>{
+const FLAT={C:0,D:2,E:4,F:5,G:7,A:9,B:10}; // B = b (Halbton unter H)
+const hz=n=>typeof n==='number'?440*2**((n-69)/12):hz(12*(+n[1]+1)+FLAT[n[0]]);
+const A='F4 .75 F4 .25 F4 1 G4 1 A4 .75 A4 .25 A4 1.5 A4 .5 G4 .5 A4 .5 B4 1 E4 1 G4 1 F4 1';
+const TB=`C4 1 ${A} - .5 C5 .5 C5 .5 A4 .5 D5 1.5 C5 .5 C5 .5 B4 .5 B4 1.5 B4 .5 B4 .5 G4 .5 C5 1.5 B4 .5 B4 .5 A4 .5 A4 1 C4 1 ${A} - 1`;
+const TC=['F','F','G','F','F','C','C','F','F','F','G','F'];
+const R1='C5 1.5 D5 .5 C5 1 A4 3',R2='D5 2 D5 1 F5 1.5 E5 .5 D5 1 C5 1.5 D5 .5 C5 1 A4 3';
+const SN=`${R1} ${R1} G5 2 G5 1 E5 3 F5 2 F5 1 C5 3 ${R2} ${R2} G5 2 G5 1 B5 1.5 G5 .5 E5 1 F5 3 A5 3 F5 1.5 C5 .5 A4 1 C5 1.5 B4 .5 G4 1 F4 6`;
+const SC='F F F F C C F F b b F F b b F F C C F F F C F F'.split(' ');
+const CH={F:[41,48,53,57],C:[36,43,52,58],G:[43,50,55,58],b:[46,53,58,62]};
+// В лесу родилась ёлочка (L. Beckman, 1905)
+const EL='C4 1 A4 1 A4 1 G4 1 A4 1 F4 1 C4 1 C4 1 C4 1 A4 1 A4 1 B4 1 G4 1 C5 3 C4 1 D4 1 D4 1 B4 1 B4 1 A4 1 G4 1 F4 1 C4 1 A4 1 A4 1 G4 1 A4 1 F4 3';
+const EC=['F','F','F','C','b','F','C','F'];
+const parse=s=>{const t=s.split(' '),o=[];for(let i=0;i<t.length;i+=2)o.push([t[i],+t[i+1]]);return o};
+// ergibt [Zeit, Tonhöhe, Lautstärke, Nachklang]
+const build=(mel,ch,bar,beat,pick)=>{const o=[];let t=0;for(const[n,d]of parse(mel)){if(n!=='-')o.push([t*beat,hz(n),.3,2.2]);t+=d}
+ch.forEach((c,i)=>{const b=pick+i*bar;CH[c].forEach((n,j)=>{const at=b+(j?(j===1?1:2)+(j===3?(bar===4?1:.5):0):0);if(at<b+bar)o.push([at*beat,hz(n),j?.07:.13,j?1.4:2.4])})});return{len:t*beat,n:o.sort((a,b)=>a[0]-b[0])}};
+const S1=build(TB,TC,3,.56,1),S2=build(SN,SC,3,.58,0),S3=build(EL+' '+EL,[...EC,...EC],4,.3,1),SONGS={de:[S1,S2],ru:[S3,S2]};
+let ac,out,bus,timer,queue=[],loopAt=0,on=true;try{on=localStorage.getItem('ton')!=='aus'}catch{}
+const setup=c=>{const g=c.createGain(),k=c.createDynamicsCompressor(),v=c.createConvolver(),w=c.createGain(),n=c.sampleRate*2.2|0,b=c.createBuffer(2,n,c.sampleRate);
+for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
+v.buffer=b;w.gain.value=.22;g.connect(k);g.connect(v);v.connect(w);w.connect(k);k.connect(c.destination);return g};
+const ding=(c,to,t,f,v,L)=>{for(const[m,a,l]of[[1,1,1],[2,.28,.6],[4.02,.16,.22]]){const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0002,t+L*l);o.connect(g);g.connect(to);o.start(t);o.stop(t+L*l+.05)}};
+const fresh=()=>{ // neue Gruppe, damit Altes weich ausblendet
+if(!ac){const K=window.AudioContext||window.webkitAudioContext;if(!K)return false;ac=new K;out=setup(ac);out.gain.value=on?.8:0}
+ac.resume();stop();bus=ac.createGain();bus.connect(out);return true};
+const stop=()=>{clearInterval(timer);queue=[];if(bus){const b=bus,t=ac.currentTime;b.gain.setValueAtTime(b.gain.value,t);b.gain.linearRampToValueAtTime(0,t+.5);setTimeout(()=>b.disconnect(),700);bus=null}};
+const song=l=>{const t0=ac.currentTime+1.1;loopAt=t0;const add=()=>{for(const s of SONGS[l]){for(const n of s.n)queue.push([loopAt+n[0],n[1],n[2],n[3]]);loopAt+=s.len+1.4}};add();
+const run=()=>{const t=ac.currentTime;while(queue.length&&queue[0][0]<t+.9){const q=queue.shift();if(q[0]>t-.1)ding(ac,bus,Math.max(q[0],t),q[1],q[2],q[3])}if(queue.length<20)add()};run();timer=setInterval(run,250)};
+const gliss=(t,a)=>[65,69,72,77,81,84,89,93,96].forEach((n,i)=>ding(ac,bus,t+i*.055,hz(n),a,1.6));
+return{S1,S2,S3,setup,ding,
+flight(){if(!fresh())return;const t=ac.currentTime+.05,U=[53,57,60,65,69,72,77,81,84,89];for(let i=0;i<38;i++){const k=Math.min(9,Math.floor(i/38*6)+[0,2,1,3][i%4]);ding(ac,bus,t+i*.2,hz(U[k]),.07+.1*i/38,1.5)}[41,46,48,41].forEach((n,i)=>{ding(ac,bus,t+i*2,hz(n),.13,3);ding(ac,bus,t+i*2,hz(n+7),.07,3)})},
+top(){if(bus)gliss(ac.currentTime+.02,.12)},
+play(l){if(!fresh())return;gliss(ac.currentTime+.02,.16);song(l)},
+stop(){if(ac)stop()},
+get on(){return on},toggle(){on=!on;try{localStorage.setItem('ton',on?'an':'aus')}catch{}if(ac){const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(on?.8:0,t+.2)}return on},
+hide(h){if(ac)h?ac.suspend():ac.resume()}}})();
+
+// Sprache: Texte, Dorf, Hut und Musik wechseln gemeinsam
+const DORF={de:[['fach',6,488,92],['fach',310,462,86],['dorfkirche',330,384,66]],ru:[['isba',6,488,92],['isba',310,466,86],['zwiebel',326,372,76]]},HOCH={fach:.889,isba:.889,dorfkirche:1.5,zwiebel:1.444};
+const setLang=l=>{lang=l;const t=L[l];document.documentElement.lang=l;document.title=t.title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+$('me').placeholder=t.pm;$('to').placeholder=t.pt;star.setAttribute('aria-label',t.star);const v=$('txt').value||0;$('txt').innerHTML=t.N.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('txt').value=v;
+document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+$('dorf').innerHTML=[...DORF[l]].reverse().map(([k,x,y,w])=>`<use href="#${k}" x="${x}" y="${y}" width="${w}" height="${w*HOCH[k]}"/>`).join('');ton()};
+const ton=()=>{$('ton').setAttribute('aria-label',L[lang][music.on?'off':'on']);$('ton').classList.toggle('aus',!music.on)};
+
 // Ablauf: 0 Eingabe, 1 Stern liegt, 2 Flug, 3 Stern oben, 4 Gruß
 let stage=0,mine=false,cur={to:'',me:'',t:0,s:'x'},ft=0,tf=9,prev=null,pos=[0,0];
 const geo=()=>{const a=scene.getBoundingClientRect(),b=$('box').getBoundingClientRect(),k=b.width/300;return{k,x:b.left-a.left,y:b.top-a.top}};
@@ -191,32 +259,35 @@ const dust=(x,y,b)=>parts.push({x:x+R(-5,5),y:y+R(-5,5),b,k:Math.random()<.22?1:
 const rest=()=>{if(stage===1)place(150,GY,false,.95,-14);if(stage>2)place(150,TOP,false,Math.max(.8,Math.min(1.1,geo().k)),0)};
 const hint=s=>{if(s)$('hint').textContent=s;$('hint').classList.toggle('off',!s)};
 const go=n=>{stage=n;scene.classList.toggle('top',n>2);scene.classList.toggle('fin',n===4);$('f').hidden=n!==0;star.hidden=n===0;star.disabled=n===2||n===4;
-if(n<2){tf=9;deco.forEach(e=>e.classList.remove('on'));parts=[]}
+if(n<2){tf=9;music.stop();deco.forEach(e=>e.classList.remove('on'));parts=[]}
 $('acts').hidden=n!==4;$('link').hidden=!(n===4&&mine);
 ['wa','new','copy','edit'].forEach(i=>$(i).hidden=!mine);$('own').hidden=mine;
-hint(n===1?(cur.to&&!mine?`${cur.to}, tippe auf den Stern im Schnee`:'Tippe auf den Stern im Schnee'):n===3?'Tippe noch einmal auf den Stern':'');rest();loop()};
+hint(n===1?L[lang].h1(mine?'':cur.to):n===3?L[lang].h2:'');rest();loop()};
 const loop=()=>{if(!raf&&(stage===2||parts.length||tf<1.17)){last=performance.now();raf=requestAnimationFrame(tick)}};
 const tick=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;
 const neu=cur.s!=='a';if(tf<1.17)tf+=dt/8;
-if(stage===2){ft+=dt/8;if(neu)tf=ft;if(ft>=1){dress(-99);go(3);for(let i=0;i<30;i++)spark(...pos,0,90)}else if(neu){const p=path2(ft);place(p.x,p.y,p.back,.8+.17*p.z,ft*620);dress(p.h);
+if(stage===2){ft+=dt/8;if(neu)tf=ft;if(ft>=1){dress(-99);go(3);music.top();for(let i=0;i<30;i++)spark(...pos,0,90)}else if(neu){const p=path2(ft);place(p.x,p.y,p.back,.8+.17*p.z,ft*620);dress(p.h);
 if(prev){let d=Math.hypot(pos[0]-prev[0],pos[1]-prev[1])*.42;while(d>0){if(Math.random()<d)dust(...pos,p.back);d--}}prev=[...pos]}else{const p=path(ft);place(p.x,p.y,p.back,.85,ft*1080);dress(p.h);
 if(prev){const d=Math.hypot(pos[0]-prev[0],pos[1]-prev[1]),n=Math.max(1,Math.ceil(d/3));for(let i=1;i<=n;i++)parts.push({x:prev[0]+(pos[0]-prev[0])*i/n,y:prev[1]+(pos[1]-prev[1])*i/n,b:p.back,a:0,L:2,s:17})}
 if(Math.random()<dt*70)spark(pos[0]+R(-8,8),pos[1]+R(-8,8),p.back,26);prev=[...pos]}}
 paint(dt);if(neu&&tf<1.17)comet();if(stage===2||parts.length||tf<1.17){raf=requestAnimationFrame(tick)}};
-star.onclick=()=>{if(stage===1){ft=0;prev=null;if(calm){dress(-99);go(3)}else go(2)}else if(stage===3){if(!calm)for(let i=0;i<110;i++)spark(...pos,0,190);go(4)}};
+star.onclick=()=>{if(stage===1){ft=0;prev=null;if(calm){dress(-99);go(3)}else{go(2);music.flight()}}else if(stage===3){if(!calm)for(let i=0;i<110;i++)spark(...pos,0,190);go(4);music.play(lang)}};
 
-const show=c=>{cur=c;$('hi').textContent=c.to?`Frohe Weihnachten, ${c.to}!`:'Frohe Weihnachten!';$('msg').textContent=T[c.t]||T[0];$('name').textContent=c.me;$('from').hidden=!c.me;
-const u=BASE+'#'+enc(['g',c.t,c.to,c.me,c.s].join('|'));$('link').textContent=u;$('wa').href='https://wa.me/?text='+encodeURIComponent(`${c.to?`Hallo ${c.to}, h`:'H'}ier wartet ein Weihnachtsgruß auf dich: ${u}`)};
+const show=c=>{cur=c;const t=L[lang];$('hi').textContent=t.hi(c.to);$('msg').textContent=t.T[c.t]||t.T[0];$('from').textContent=t.G[c.t]||t.G[0];$('name').textContent=c.me;$('from').hidden=!c.me;
+const ru=lang==='ru',u=ROOT+(ru?'ru/':'')+'#'+enc(['g',c.t,c.to,c.me,c.s,...(ru?['ru']:[])].join('|'));$('link').textContent=u;$('wa').href='https://wa.me/?text='+encodeURIComponent(t.msg(c.to,u))};
 $('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim().replaceAll('|','');$('err').hidden=!!v('me');if(!v('me')){$('me').focus();return}
 document.activeElement?.blur();mine=true;show({to:v('to'),me:v('me'),t:+$('txt').value,s:$('spur').value});go(1);scene.scrollIntoView()};
 $('again').onclick=()=>go(1);
 // Zurück zum Anfang: eigener Name und Grußtext bleiben, Empfänger wird geleert
 $('new').onclick=()=>{$('to').value='';$('err').hidden=true;go(0);scene.scrollIntoView();$('to').focus({preventScroll:true})};$('edit').onclick=$('own').onclick=()=>{mine=true;go(0)};
-$('copy').onclick=async()=>{let s='Link kopiert';try{await navigator.clipboard.writeText($('link').textContent)}catch{s='Link steht unten'}$('copy').textContent=s;setTimeout(()=>$('copy').textContent='Link kopieren',2500)};
-const read=()=>{const p=dec(location.hash.slice(1)).split('|');if(p[0]==='g'){mine=false;show({t:+p[1],to:(p[2]||'').slice(0,30),me:(p[3]||'').slice(0,30),s:p[4]==='a'?'a':'x'});go(1)}else{mine=true;go(0)}};
+$('copy').onclick=async()=>{let s=L[lang].ok;try{await navigator.clipboard.writeText($('link').textContent)}catch{s=L[lang].no}$('copy').textContent=s;setTimeout(()=>$('copy').textContent=L[lang].copy,2500)};
+const read=()=>{const p=dec(location.hash.slice(1)).split('|');setLang(p[0]==='ru'||p[5]==='ru'?'ru':'de');if(p[0]==='g'){mine=false;show({t:+p[1],to:(p[2]||'').slice(0,30),me:(p[3]||'').slice(0,30),s:p[4]==='a'?'a':'x'});go(1)}else{mine=true;go(0)}};
 // Breite Bildschirme: Landschaft gespiegelt nach links und rechts fortsetzen
 const fit=()=>{W=scene.clientWidth;H=scene.clientHeight;const q=Math.min(2,devicePixelRatio||1);cv.forEach((c,i)=>{c.width=W*q;c.height=H*q;cx[i].setTransform(q,0,0,q,0,0)});
 const w=Math.max(400,Math.min(4000,800*W/H)),n=Math.ceil((w/2-200)/400);$('bg').setAttribute('viewBox',`${200-w/2} 0 ${w} 800`);let h='';for(let k=1;k<=n;k++)for(const x of[k,-k])h+=`<use href="#land" transform="${k%2?`translate(${(x+1)*400-x} 0) scale(-1 1)`:`translate(${x*400-x} 0)`}"/>`;$('copies').innerHTML=h;rest()};
+$('ton').onclick=()=>{music.toggle();ton()};
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.addEventListener('visibilitychange',()=>music.hide(document.hidden));
 addEventListener('resize',fit);addEventListener('hashchange',read);fit();read();
 }
 </script>
