@@ -127,7 +127,7 @@ footer{padding:16px;text-align:center;font-size:14px}footer p{margin:0 auto 10px
 </div>
 </section>
 </main>
-<footer><p id="link" hidden></p><p>Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 3.2 · Build 7</footer>
+<footer><p id="link" hidden></p><p>Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 3.3 · Build 8</footer>
 <script>
 {
 const BASE='https://kyuno97.github.io/weihnachtsgruss/';
@@ -203,7 +203,7 @@ $('copy').onclick=async()=>{let s='Link kopiert';try{await navigator.clipboard.w
 const read=()=>{const p=dec(location.hash.slice(1)).split('|');if(p[0]==='g'){mine=false;show({t:+p[1],to:(p[2]||'').slice(0,30),me:(p[3]||'').slice(0,30)});go(1)}else{mine=true;go(0)}};
 // Breite Bildschirme: Landschaft gespiegelt nach links und rechts fortsetzen
 const fit=()=>{W=scene.clientWidth;H=scene.clientHeight;const q=Math.min(2,devicePixelRatio||1);cv.forEach((c,i)=>{c.width=W*q;c.height=H*q;cx[i].setTransform(q,0,0,q,0,0)});
-const w=Math.max(400,Math.min(4000,800*W/H)),n=Math.ceil((w/2-200)/400);$('bg').setAttribute('viewBox',`${200-w/2} 0 ${w} 800`);let h='';for(let k=1;k<=n;k++)for(const x of[k,-k])h+=`<use href="#land" transform="${k%2?`translate(${(x+1)*400} 0) scale(-1 1)`:`translate(${x*400} 0)`}"/>`;$('copies').innerHTML=h;rest()};
+const w=Math.max(400,Math.min(4000,800*W/H)),n=Math.ceil((w/2-200)/400);$('bg').setAttribute('viewBox',`${200-w/2} 0 ${w} 800`);let h='';for(let k=1;k<=n;k++)for(const x of[k,-k])h+=`<use href="#land" transform="${k%2?`translate(${(x+1)*400-x} 0) scale(-1 1)`:`translate(${x*400-x} 0)`}"/>`;$('copies').innerHTML=h;rest()};
 addEventListener('resize',fit);addEventListener('hashchange',read);fit();read();
 }
 </script>
