@@ -62,7 +62,7 @@ button,input,select,.wa{font:inherit;min-height:48px;border-radius:12px}
 h1{font-size:clamp(32px,8.6vw,50px);font-weight:800}
 #msg{margin:8px auto 0;max-width:25em}#from{margin:6px 0 0}
 #name{font:800 clamp(30px,8.4vw,44px)/1.1 Grandstander,Nunito,sans-serif;color:var(--gold);margin:0;overflow-wrap:anywhere}
-#f{position:absolute;z-index:6;left:50%;top:92px;transform:translateX(-50%);width:min(calc(100% - 32px),420px);display:grid;gap:12px;padding:22px 20px 20px;border-radius:20px;background:#0d3f43;box-shadow:0 14px 40px #04191c99}
+#f{position:absolute;z-index:6;left:50%;top:84px;transform:translateX(-50%);width:min(calc(100% - 32px),420px);display:grid;gap:10px;padding:18px 20px 18px;border-radius:20px;background:#0d3f43;box-shadow:0 14px 40px #04191c99}
 h2{font-size:28px;font-weight:800}
 label{display:grid;gap:4px;font-weight:700}
 input,select{width:100%;border:0;background:var(--snow);color:#08292d;padding:0 14px;font-size:17px}
@@ -117,6 +117,7 @@ footer{padding:16px;text-align:center;font-size:14px}footer p{margin:0 auto 10px
 <label>Dein Name<input id="me" maxlength="30" autocomplete="off" placeholder="Dein Vorname"></label>
 <label>Für wen? (optional)<input id="to" maxlength="30" autocomplete="off" placeholder="z. B. Mama"></label>
 <label>Gruß<select id="txt"></select></label>
+<label>Leuchtspur<select id="spur"><option value="x">Sternenstaub (neu)</option><option value="a">Lichtband (bisher)</option></select></label>
 <p id="err" role="alert" hidden>Trag bitte zuerst deinen Namen ein.</p>
 <button class="wa" id="go">Animation erstellen</button>
 </form>
@@ -127,10 +128,10 @@ footer{padding:16px;text-align:center;font-size:14px}footer p{margin:0 auto 10px
 </div>
 </section>
 </main>
-<footer><p id="link" hidden></p><p>Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 3.4 · Build 9</footer>
+<footer><p id="link" hidden></p><p>Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 3.5 · Build 10</footer>
 <script>
 {
-const BASE='https://kyuno97.github.io/weihnachtsgruss/';
+const BASE=location.protocol.startsWith('http')?location.origin+location.pathname:'https://kyuno97.github.io/weihnachtsgruss/';
 const T=['Ich wünsche dir ruhige Feiertage, gutes Essen und Zeit für die Menschen, die dir wichtig sind.','Ich wünsche euch allen ein gemütliches Fest und einen guten Rutsch ins neue Jahr!','Danke für die gute Zusammenarbeit. Schöne Feiertage und komm gut ins neue Jahr!','Lass es dir gut gehen, iss ein Plätzchen für mich mit und rutsch gut rüber!'];
 const N=['Ruhig und herzlich','Für die ganze Familie','Für Kollegen','Locker'];
 const $=i=>document.getElementById(i),scene=$('scene'),star=$('star'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -168,39 +169,51 @@ const glow=document.createElement('canvas');glow.width=glow.height=64;{const g=g
 const spark=(x,y,b,v)=>parts.push({x,y,b,k:1,vx:R(-v,v),vy:R(-v,v),a:0,L:R(.7,1.7),s:R(3,8)});
 const paint=dt=>{cx.forEach(c=>{c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter'});
 parts=parts.filter(p=>(p.a+=dt)<p.L);
-for(const p of parts){const c=cx[p.b?0:1],q=1-p.a/p.L;if(p.k){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=34*dt;c.globalAlpha=q;const s=p.s*(.6+.4*Math.sin(p.a*18));c.fillStyle='#fff0b0';c.beginPath();c.moveTo(p.x,p.y-s);c.lineTo(p.x+s*.2,p.y-s*.2);c.lineTo(p.x+s,p.y);c.lineTo(p.x+s*.2,p.y+s*.2);c.lineTo(p.x,p.y+s);c.lineTo(p.x-s*.2,p.y+s*.2);c.lineTo(p.x-s,p.y);c.lineTo(p.x-s*.2,p.y-s*.2);c.fill()}else{const s=p.s*(.25+.75*q);c.globalAlpha=q*.42;c.drawImage(glow,p.x-s,p.y-s,s*2,s*2)}}};
+for(const p of parts){const c=cx[p.b?0:1],q=1-p.a/p.L;if(p.k){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??34)*dt;c.globalAlpha=q;const s=p.s*(.6+.4*Math.sin(p.a*18));c.fillStyle='#fff0b0';c.beginPath();if(p.k===2){c.globalAlpha=q*(p.b?.95:.5)*(.55+.45*Math.sin(p.a*p.f));c.arc(p.x,p.y,p.s*.24,0,7);c.fill();continue}c.moveTo(p.x,p.y-s);c.lineTo(p.x+s*.2,p.y-s*.2);c.lineTo(p.x+s,p.y);c.lineTo(p.x+s*.2,p.y+s*.2);c.lineTo(p.x,p.y+s);c.lineTo(p.x-s*.2,p.y+s*.2);c.lineTo(p.x-s,p.y);c.lineTo(p.x-s*.2,p.y-s*.2);c.fill()}else{const s=p.s*(.25+.75*q);c.globalAlpha=q*.42;c.drawImage(glow,p.x-s,p.y-s,s*2,s*2)}}};
 
 // Ablauf: 0 Eingabe, 1 Stern liegt, 2 Flug, 3 Stern oben, 4 Gruß
-let stage=0,mine=false,cur={to:'',me:'',t:0},ft=0,prev=null,pos=[0,0];
+let stage=0,mine=false,cur={to:'',me:'',t:0,s:'x'},ft=0,tf=9,prev=null,pos=[0,0];
 const geo=()=>{const a=scene.getBoundingClientRect(),b=$('box').getBoundingClientRect(),k=b.width/300;return{k,x:b.left-a.left,y:b.top-a.top}};
 const place=(tx,ty,back,s,rot)=>{const g=geo();pos=[g.x+tx*g.k,g.y+ty*g.k];star.style.transform=`translate(${pos[0]}px,${pos[1]}px) scale(${s})`;star.style.zIndex=back?1:4;$('spin').setAttribute('transform',`rotate(${rot})`)};
 const TOP=30,LOW=258,GY=316,sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 const path=t=>{const h=t<.08?0:(t-.08)/.92,y=LOW+(TOP-LOW)*(h*.75+sm(h)*.25),r=(20+(y-TOP)*.44)*Math.min(1,(y-TOP)/34),a=Math.PI/2+h*Math.PI*10,m=sm(t/.14);
 return{x:150+r*Math.cos(a)*m,y:GY+(y+r*.24*Math.sin(a)-GY)*m,back:Math.sin(a)<-.02&&y>TOP+3,h:y}};
+// Neue Spur: ruhigere, rundere Bahn mit Tiefe (vorne größer, hinten kleiner)
+const path2=t=>{t=Math.max(0,Math.min(1,t));const h=Math.pow(t,1.2),y=LOW+(TOP-LOW)*(h*.7+sm(h)*.3),q=Math.min(1,(y-TOP)/40),r=(24+(y-TOP)*.46)*q,a=Math.PI/2+h*Math.PI*8,m=sm(t/.24),z=Math.sin(a)*q;
+return{x:150+r*Math.cos(a)*m,y:GY+(y+r*.32*Math.sin(a)-GY)*m,back:z<-.02&&y>TOP+3,h:y,z}};
+// Jeder Strich ist ein durchgehender Pfad, deshalb stapelt sich an den Kehren kein Licht
+const comet=()=>{const g=geo(),n=84,P=[];for(let i=0;i<=n;i++){const p=path2(tf-i/n*.17);P.push([g.x+p.x*g.k,g.y+p.y*g.k,p.back?0:1,tf-i/n*.17,i/n])}
+const line=(len,w,col,al,off)=>{const d=[new Path2D,new Path2D];let o=-1;for(let i=0;i<=len;i++){const p=P[i],y=p[1]+(off?off(p):0);if(p[2]!==o){if(o>=0)d[o].lineTo(p[0],y);d[p[2]].moveTo(p[0],y);o=p[2]}else d[o].lineTo(p[0],y)}
+d.forEach((e,i)=>{const c=cx[i];c.globalAlpha=al*(i?1:.55);c.strokeStyle=col;c.lineWidth=w*(i?1:.75);c.lineJoin=c.lineCap='round';c.stroke(e)})};
+for(let j=1;j<=7;j++){const q=j/7,e=Math.round(n*q*q);line(e,24*(1-q)+7,'#ffb93a',.05);line(e,11*(1-q)+3,'#ffd15c',.12);line(e,3.8*(1-q)+.9,'#fff4c8',.38)}
+for(const[ph,am]of[[0,9],[2.1,7],[4.2,11]])for(let j=1;j<=3;j++)line(Math.round(n*j/3),1.1,'#ffe08a',.36,p=>Math.sin(p[3]*150+ph)*am*Math.min(1,p[4]*3))};
+const dust=(x,y,b)=>parts.push({x:x+R(-5,5),y:y+R(-5,5),b,k:Math.random()<.22?1:2,vx:R(-9,9),vy:R(-10,8),a:0,L:R(.9,2.3),s:R(3,6.5),g:9,f:R(6,14)});
 const rest=()=>{if(stage===1)place(150,GY,false,.95,-14);if(stage>2)place(150,TOP,false,Math.max(.8,Math.min(1.1,geo().k)),0)};
 const hint=s=>{if(s)$('hint').textContent=s;$('hint').classList.toggle('off',!s)};
 const go=n=>{stage=n;scene.classList.toggle('top',n>2);scene.classList.toggle('fin',n===4);$('f').hidden=n!==0;star.hidden=n===0;star.disabled=n===2||n===4;
-if(n<2){deco.forEach(e=>e.classList.remove('on'));parts=[]}
+if(n<2){tf=9;deco.forEach(e=>e.classList.remove('on'));parts=[]}
 $('acts').hidden=n!==4;$('link').hidden=!(n===4&&mine);
 ['wa','new','copy','edit'].forEach(i=>$(i).hidden=!mine);$('own').hidden=mine;
 hint(n===1?(cur.to&&!mine?`${cur.to}, tippe auf den Stern im Schnee`:'Tippe auf den Stern im Schnee'):n===3?'Tippe noch einmal auf den Stern':'');rest();loop()};
-const loop=()=>{if(!raf&&(stage===2||parts.length)){last=performance.now();raf=requestAnimationFrame(tick)}};
+const loop=()=>{if(!raf&&(stage===2||parts.length||tf<1.17)){last=performance.now();raf=requestAnimationFrame(tick)}};
 const tick=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;
-if(stage===2){ft+=dt/8;if(ft>=1){dress(-99);go(3);for(let i=0;i<30;i++)spark(...pos,0,90)}else{const p=path(ft);place(p.x,p.y,p.back,.85,ft*1080);dress(p.h);
+const neu=cur.s!=='a';if(tf<1.17)tf+=dt/8;
+if(stage===2){ft+=dt/8;if(neu)tf=ft;if(ft>=1){dress(-99);go(3);for(let i=0;i<30;i++)spark(...pos,0,90)}else if(neu){const p=path2(ft);place(p.x,p.y,p.back,.8+.17*p.z,ft*620);dress(p.h);
+if(prev){let d=Math.hypot(pos[0]-prev[0],pos[1]-prev[1])*.42;while(d>0){if(Math.random()<d)dust(...pos,p.back);d--}}prev=[...pos]}else{const p=path(ft);place(p.x,p.y,p.back,.85,ft*1080);dress(p.h);
 if(prev){const d=Math.hypot(pos[0]-prev[0],pos[1]-prev[1]),n=Math.max(1,Math.ceil(d/3));for(let i=1;i<=n;i++)parts.push({x:prev[0]+(pos[0]-prev[0])*i/n,y:prev[1]+(pos[1]-prev[1])*i/n,b:p.back,a:0,L:2,s:17})}
 if(Math.random()<dt*70)spark(pos[0]+R(-8,8),pos[1]+R(-8,8),p.back,26);prev=[...pos]}}
-paint(dt);if(stage===2||parts.length){raf=requestAnimationFrame(tick)}};
+paint(dt);if(neu&&tf<1.17)comet();if(stage===2||parts.length||tf<1.17){raf=requestAnimationFrame(tick)}};
 star.onclick=()=>{if(stage===1){ft=0;prev=null;if(calm){dress(-99);go(3)}else go(2)}else if(stage===3){if(!calm)for(let i=0;i<110;i++)spark(...pos,0,190);go(4)}};
 
 const show=c=>{cur=c;$('hi').textContent=c.to?`Frohe Weihnachten, ${c.to}!`:'Frohe Weihnachten!';$('msg').textContent=T[c.t]||T[0];$('name').textContent=c.me;$('from').hidden=!c.me;
-const u=BASE+'#'+enc(['g',c.t,c.to,c.me,'x'].join('|'));$('link').textContent=u;$('wa').href='https://wa.me/?text='+encodeURIComponent(`${c.to?`Hallo ${c.to}, h`:'H'}ier wartet ein Weihnachtsgruß auf dich: ${u}`)};
+const u=BASE+'#'+enc(['g',c.t,c.to,c.me,c.s].join('|'));$('link').textContent=u;$('wa').href='https://wa.me/?text='+encodeURIComponent(`${c.to?`Hallo ${c.to}, h`:'H'}ier wartet ein Weihnachtsgruß auf dich: ${u}`)};
 $('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim().replaceAll('|','');$('err').hidden=!!v('me');if(!v('me')){$('me').focus();return}
-document.activeElement?.blur();mine=true;show({to:v('to'),me:v('me'),t:+$('txt').value});go(1);scene.scrollIntoView()};
+document.activeElement?.blur();mine=true;show({to:v('to'),me:v('me'),t:+$('txt').value,s:$('spur').value});go(1);scene.scrollIntoView()};
 $('again').onclick=()=>go(1);
 // Zurück zum Anfang: eigener Name und Grußtext bleiben, Empfänger wird geleert
 $('new').onclick=()=>{$('to').value='';$('err').hidden=true;go(0);scene.scrollIntoView();$('to').focus({preventScroll:true})};$('edit').onclick=$('own').onclick=()=>{mine=true;go(0)};
 $('copy').onclick=async()=>{let s='Link kopiert';try{await navigator.clipboard.writeText($('link').textContent)}catch{s='Link steht unten'}$('copy').textContent=s;setTimeout(()=>$('copy').textContent='Link kopieren',2500)};
-const read=()=>{const p=dec(location.hash.slice(1)).split('|');if(p[0]==='g'){mine=false;show({t:+p[1],to:(p[2]||'').slice(0,30),me:(p[3]||'').slice(0,30)});go(1)}else{mine=true;go(0)}};
+const read=()=>{const p=dec(location.hash.slice(1)).split('|');if(p[0]==='g'){mine=false;show({t:+p[1],to:(p[2]||'').slice(0,30),me:(p[3]||'').slice(0,30),s:p[4]==='a'?'a':'x'});go(1)}else{mine=true;go(0)}};
 // Breite Bildschirme: Landschaft gespiegelt nach links und rechts fortsetzen
 const fit=()=>{W=scene.clientWidth;H=scene.clientHeight;const q=Math.min(2,devicePixelRatio||1);cv.forEach((c,i)=>{c.width=W*q;c.height=H*q;cx[i].setTransform(q,0,0,q,0,0)});
 const w=Math.max(400,Math.min(4000,800*W/H)),n=Math.ceil((w/2-200)/400);$('bg').setAttribute('viewBox',`${200-w/2} 0 ${w} 800`);let h='';for(let k=1;k<=n;k++)for(const x of[k,-k])h+=`<use href="#land" transform="${k%2?`translate(${(x+1)*400-x} 0) scale(-1 1)`:`translate(${x*400-x} 0)`}"/>`;$('copies').innerHTML=h;rest()};
