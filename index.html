@@ -141,7 +141,7 @@ footer{padding:16px;text-align:center;font-size:14px}footer p{margin:0 auto 10px
 </div>
 </section>
 </main>
-<footer><p id="link" hidden></p><p data-t="foot">Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 4.0 · Build 12</footer>
+<footer><p id="link" hidden></p><p data-t="foot">Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 4.1 · Build 13</footer>
 <script>
 {
 const ROOT=location.protocol.startsWith('http')?location.origin+location.pathname.replace(/[^/]*$/,''):'https://kyuno97.github.io/weihnachtsgruss/';
@@ -224,8 +224,15 @@ const song=l=>{const t0=ac.currentTime+1.1;loopAt=t0;const add=()=>{for(const s 
 const run=()=>{const t=ac.currentTime;while(queue.length&&queue[0][0]<t+.9){const q=queue.shift();if(q[0]>t-.1)ding(ac,bus,Math.max(q[0],t),q[1],q[2],q[3])}if(queue.length<20)add()};run();timer=setInterval(run,250)};
 const gliss=(t,a)=>[65,69,72,77,81,84,89,93,96].forEach((n,i)=>ding(ac,bus,t+i*.055,hz(n),a,1.6));
 return{S1,S2,S3,setup,ding,
-flight(){if(!fresh())return;const t=ac.currentTime+.05,U=[53,57,60,65,69,72,77,81,84,89];for(let i=0;i<38;i++){const k=Math.min(9,Math.floor(i/38*6)+[0,2,1,3][i%4]);ding(ac,bus,t+i*.2,hz(U[k]),.07+.1*i/38,1.5)}[41,46,48,41].forEach((n,i)=>{ding(ac,bus,t+i*2,hz(n),.13,3);ding(ac,bus,t+i*2,hz(n+7),.07,3)})},
-top(){if(bus)gliss(ac.currentTime+.02,.12)},
+// Flug: wenige Töne mit Pausen, steigen an und werden zum Ende dichter; Akkorde F, Dm, B, C führen zur Ankunft hin
+flight(){if(!fresh())return;const t=ac.currentTime+.05;
+const go=(at,n,v,L)=>{let to=bus;if(ac.createStereoPanner){to=ac.createStereoPanner();to.pan.value=.6*Math.cos(Math.PI/2+(at/8)**1.2*Math.PI*8);to.connect(bus)}ding(ac,to,t+at,hz(n),v,L)};
+[[0,65,2.4],[.9,72,2],[1.4,69,2],[2.4,74,2],[3.2,77,1.8],[3.55,81,1.8],[4.5,79,1.8],[5.1,82,1.6],[5.5,86,1.6],[6.2,84,1.4],[6.6,88,1.3],[6.95,91,1.2],[7.25,94,1.1],[7.5,96,1]].forEach(([a,n,L],k)=>go(a,n,.1+.004*k,L));
+[[41,57,60],[38,57,65],[46,58,62],[36,58,64]].forEach((c,k)=>c.forEach(n=>{const o=ac.createOscillator(),g=ac.createGain(),a=t+k*2;o.type='triangle';o.frequency.value=hz(n);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.022+.006*k,a+.8);g.gain.linearRampToValueAtTime(0,a+2.5);o.connect(g);g.connect(bus);o.start(a);o.stop(a+2.6)}));
+const N=ac.sampleRate*2|0,b=ac.createBuffer(1,N,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=Math.random()*2-1;
+const w=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();w.buffer=b;w.loop=true;q.type='bandpass';q.Q.value=1.4;q.frequency.setValueAtTime(500,t);q.frequency.exponentialRampToValueAtTime(3800,t+7.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.012,t+1);g.gain.linearRampToValueAtTime(.035,t+7.4);g.gain.linearRampToValueAtTime(0,t+8.1);w.connect(q);q.connect(g);g.connect(bus);w.start(t);w.stop(t+8.2)},
+// Ankunft: ein einzelner warmer Glockenschlag
+top(){if(bus){const t=ac.currentTime+.02;ding(ac,bus,t,hz(53),.3,5);ding(ac,bus,t,hz(65),.2,4);ding(ac,bus,t,hz(72),.09,3)}},
 play(l){if(!fresh())return;gliss(ac.currentTime+.02,.16);song(l)},
 stop(){if(ac)stop()},
 get on(){return on},toggle(){on=!on;try{localStorage.setItem('ton',on?'an':'aus')}catch{}if(ac){const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(on?.8:0,t+.2)}return on},
