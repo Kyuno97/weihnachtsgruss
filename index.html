@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weihnachtsgruß</title>
+<meta name="description" content="Eine kleine Weihnachtsüberraschung: Tippe auf den Stern.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ein Weihnachtsgruß für dich">
+<meta property="og:description" content="Tippe auf den Stern im Schnee und schau, was passiert.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyuno97.github.io/weihnachtsgruss/">
+<meta property="og:image" content="https://kyuno97.github.io/weihnachtsgruss/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#072a33">
+<style>
+@font-face{font-family:Grandstander;font-weight:600;font-display:swap;src:url(fonts/grandstander-600.woff2) format('woff2')}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(fonts/grandstander-800.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-500.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format('woff2')}
+:root{color-scheme:dark;--deep:#08292d;--snow:#f4fbfa;--gold:#ffd66b;--ink:#0d3f43}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--snow);font:500 17px/1.45 Nunito,sans-serif;overflow-x:clip}
+h1,h2{font-family:Grandstander,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+button,input,select,.wa{font:inherit;min-height:48px;border-radius:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{container-type:size;position:relative;height:min(100svh,920px);min-height:680px;overflow:hidden;background:#072a33}
+#bg,.cv,.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#moon{position:absolute;top:18px;right:max(18px,calc(50% - 420px));width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 38%,#efdcae 0 6px,#0000 7px),radial-gradient(circle at 66% 64%,#efdcae 0 4px,#0000 5px),#fff3cf;box-shadow:0 0 0 14px #fff3cf14,0 0 0 30px #fff3cf0d}
+#s2{opacity:0;transition:opacity 2.5s}.fin #s2{opacity:1}
+#ground{position:absolute;left:-12%;right:-12%;bottom:-50px;height:236px;background:linear-gradient(#fff,#d5eaea);border-radius:50% 50% 0 0/30% 30% 0 0}
+#box{position:absolute;z-index:2;left:50%;bottom:120px;width:min(94cqw,calc(100cqh - 440px),420px);aspect-ratio:1;transform:translateX(-50%);pointer-events:none}
+#box::before{content:"";position:absolute;inset:-14% -10%;background:radial-gradient(closest-side,#ffcf6b88,#ffb35c33 55%,#0000);opacity:0;transition:opacity 2s}.top #box::before{opacity:.45}.fin #box::before{opacity:1}
+#tree{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.d{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center}
+.d.on{opacity:1;transform:none;transition:opacity .25s,transform .5s cubic-bezier(.3,1.9,.5,1)}
+.fin .l{animation:tw 1.1s infinite alternate}.fin .l.b{animation-delay:.55s}
+@keyframes tw{from{opacity:1}to{opacity:.35}}
+#b0{z-index:1}#b1{z-index:3}
+#star{position:absolute;z-index:4;left:-44px;top:-44px;width:88px;height:88px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#star svg{display:block;width:100%;height:100%;overflow:visible}
+#glow{animation:pu 1.2s infinite alternate ease-in-out}
+@keyframes pu{from{transform:scale(.8)}to{transform:scale(1.25)}}
+#man{position:absolute;z-index:3;left:max(2px,calc(50% - 300px));bottom:104px;height:clamp(104px,17cqh,140px);pointer-events:none}#man svg{height:100%;display:block}
+.snow{z-index:4;overflow:hidden}#snow2{opacity:0;transition:opacity 2.5s}.fin #snow2{opacity:1}
+.snow i,.snow b{position:absolute;top:-30px;animation:f linear infinite}.snow i{border-radius:50%;background:#fff;opacity:.85}.snow b{color:#fff;font-weight:400}
+@keyframes f{to{transform:translate(30px,980px)}}
+#text{position:absolute;z-index:5;left:0;right:0;top:78px;padding:0 20px;display:grid;justify-items:center;text-align:center;pointer-events:none}
+#text>*{grid-area:1/1;max-width:560px;margin:0;transition:opacity .8s}
+#hint{font:600 25px/1.25 Grandstander,Nunito,sans-serif;text-wrap:balance;overflow-wrap:anywhere}#hint.off{opacity:0}
+#greet{visibility:hidden}#greet>*{opacity:0}.fin #greet{visibility:visible;text-shadow:0 0 3px #0b3338,0 0 7px #0b3338,0 0 12px #0b3338,0 0 18px #0b3338}
+.fin #greet>*{animation:up .9s .5s both cubic-bezier(.2,.8,.3,1)}.fin #msg{animation-delay:1.3s!important}.fin #from{animation-delay:2.1s!important}.fin #name{animation-delay:2.4s!important}
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fin #greet>*{opacity:1}}
+h1{font-size:clamp(32px,8.6vw,50px);font-weight:800}
+#msg{margin:8px auto 0;max-width:25em}#from{margin:6px 0 0}
+#name{font:800 clamp(30px,8.4vw,44px)/1.1 Grandstander,Nunito,sans-serif;color:var(--gold);margin:0;overflow-wrap:anywhere}
+#f{position:absolute;z-index:6;left:50%;top:92px;transform:translateX(-50%);width:min(calc(100% - 32px),420px);display:grid;gap:12px;padding:22px 20px 20px;border-radius:20px;background:#0d3f43;box-shadow:0 14px 40px #04191c99}
+h2{font-size:28px;font-weight:800}
+label{display:grid;gap:4px;font-weight:700}
+input,select{width:100%;border:0;background:var(--snow);color:#08292d;padding:0 14px;font-size:17px}
+.wa{display:grid;place-items:center;text-align:center;border:0;padding:8px 16px;font-weight:700;text-decoration:none;cursor:pointer;background:var(--gold);color:#2b1c00;width:100%}
+#err{margin:0;color:#ffc9c0;font-weight:700}
+#acts{position:absolute;z-index:6;left:50%;bottom:8px;transform:translateX(-50%);width:min(calc(100% - 24px),440px)}
+#acts .wa{background:#c0263a;color:#fff;line-height:1.2}#acts .two{gap:8px}#acts .two>*{flex:1 1 0}#acts #new{background:#0d3f43;color:#fff;font-size:inherit;padding:8px 12px}
+#acts>div{display:flex;justify-content:center}
+#acts div button{flex:1;background:none;border:0;color:var(--ink);font-weight:700;font-size:15px;padding:0 4px;cursor:pointer}
+footer{padding:16px;text-align:center;font-size:14px}footer p{margin:0 auto 10px;max-width:600px;overflow-wrap:anywhere}#link{user-select:all}
+</style>
+<main>
+<section id="scene" aria-label="Weihnachtskarte">
+<svg id="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#072a33"/><stop offset=".6" stop-color="#1b666b"/></linearGradient>
+<symbol id="fir" viewBox="0 0 100 150"><path d="M44 128h12v22H44z" fill="#4d2f25"/><path d="M50 60Q68 100 96 130Q50 144 4 130Q32 100 50 60Z" fill="#0f5140"/><path d="M50 32Q66 66 86 92Q50 104 14 92Q34 66 50 32Z" fill="#146350"/><path d="M50 4Q62 34 76 54Q50 64 24 54Q38 34 50 4Z" fill="#1a7560"/><path d="M50 4Q60 28 68 43Q58 36 52 44Q44 34 32 43Q42 26 50 4ZM22 82Q30 72 35 63Q42 74 50 66Q60 76 66 64Q71 74 78 82Q86 96 64 90Q52 100 40 90Q14 98 22 82ZM12 121Q22 111 28 101Q38 113 50 104Q62 114 72 101Q79 112 88 121Q98 136 72 128Q50 140 30 128Q2 136 12 121Z" fill="#f4fbfa"/></symbol>
+<symbol id="haus" viewBox="0 0 90 70"><path d="M12 32h66v38H12z" fill="#7b3a35"/><path d="M62 4h11v22H62z" fill="#552725"/><path d="M45 2L88 36H2Z" fill="#f4fbfa"/><path d="M22 42h15v15H22zM52 42h15v15H52z" fill="#ffd66b"/><path d="M29 42v15M22 49h15M59 42v15M52 49h15" stroke="#7b3a35" stroke-width="2"/></symbol></defs>
+<path fill="url(#sky)" d="M-2400 0h5200v800H-2400z"/><g id="land"><g id="s1" fill="#fff"></g><g id="s2" fill="#fff"></g>
+<path d="M0 450Q90 360 190 430T400 395V800H0Z" fill="#33797d"/><path d="M0 530Q120 440 230 505T400 475V800H0Z" fill="#7dbcbc"/>
+<g id="wald"></g>
+<use href="#haus" x="8" y="492" width="88" height="69"/><use href="#haus" x="312" y="470" width="80" height="62"/>
+<path d="M0 580Q100 530 200 570T400 545V800H0Z" fill="#c4e2e1"/></g><g id="copies"></g></svg>
+<div id="moon" aria-hidden="true"></div>
+<div id="ground"></div>
+<canvas class="cv" id="b0" aria-hidden="true"></canvas>
+<div id="box"><svg id="tree" viewBox="0 0 300 300" role="img" aria-label="Weihnachtsbaum im Schnee">
+<ellipse cx="150" cy="282" rx="120" ry="12" fill="#b4d2d5"/>
+<path d="M137 236h26v46h-26z" fill="#6d3b25"/><path d="M150 236h13v46h-13z" fill="#53291a"/>
+<path d="M150 118Q190 200 246 246Q150 268 54 246Q110 200 150 118Z" fill="#12604a"/>
+<path d="M150 118Q190 200 246 246Q200 257 150 257Z" fill="#08292d" opacity=".22"/>
+<path d="M150 78Q184 146 226 188Q150 208 74 188Q116 146 150 78Z" fill="#18775a"/>
+<path d="M150 78Q184 146 226 188Q188 198 150 198Z" fill="#08292d" opacity=".2"/>
+<path d="M150 36Q174 92 206 128Q150 146 94 128Q126 92 150 36Z" fill="#20906b"/>
+<path d="M150 36Q174 92 206 128Q180 136 150 137Z" fill="#08292d" opacity=".18"/>
+<path d="M94 128q8-10 14-16 6 12 20 11-14 14-34 5zM206 128q-8-10-14-16-6 12-20 11 14 14 34 5zM74 188q9-9 16-17 8 13 24 12-16 15-40 5zM226 188q-9-9-16-17-8 13-24 12 16 15 40 5zM54 246q10-9 19-18 9 15 28 14-20 14-47 4zM246 246q-10-9-19-18-9 15-28 14 20 14 47 4z" fill="#f4fbfa"/>
+<g id="deco"></g>
+<g class="d" data-y="258"><path d="M86 246h54v42H86z" fill="#f4fbfa"/><path d="M108 246h10v42h-10zM113 246q-24-22-20-4zM113 246q24-22 20-4z" fill="#c8293a"/></g>
+<g class="d" data-y="254"><path d="M196 236h50v52h-50z" fill="#3aa6a4"/><path d="M216 236h10v52h-10zM221 236q-24-22-20-4zM221 236q24-22 20-4z" fill="#ffd66b"/></g>
+</svg></div>
+<canvas class="cv" id="b1" aria-hidden="true"></canvas>
+<div id="man" aria-hidden="true"><svg viewBox="0 0 120 170"><ellipse cx="60" cy="160" rx="54" ry="8" fill="#a9cfd0"/>
+<path d="M36 112L6 84M17 94L5 97M14 91L15 78M84 112L114 84M103 94l12 3M106 91l-1-13" stroke="#5b3a2b" stroke-width="4.500" stroke-linecap="round"/>
+<circle cx="60" cy="122" r="40" fill="#fff"/><path d="M60 162a40 40 0 0 0 34-61q-4 40-60 51a40 40 0 0 0 26 10z" fill="#cfe4e6"/><circle cx="60" cy="64" r="27" fill="#fff"/>
+<path d="M36 82q24 14 48 0v11q-24 13-48 0zM72 90l14 34-13 4-9-34z" fill="#c8293a"/><path d="M36 42h48v7H36zM43 12h34v32H43z" fill="#1d2c30"/><path d="M43 33h34v8H43z" fill="#c8293a"/>
+<circle cx="51" cy="60" r="3.500"/><circle cx="69" cy="60" r="3.500"/><path d="M58 65l26 6-26 4z" fill="#f08a3c"/><circle cx="58" cy="114" r="3.500"/><circle cx="58" cy="130" r="3.500"/></svg></div>
+<button id="star" aria-label="Stern antippen" hidden><svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="gg"><stop stop-color="#fff3b8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd66b" stop-opacity=".45"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs><circle id="glow" r="46" fill="url(#gg)"/><g id="spin"><path id="sp" fill="#ffd66b" stroke="#ffd66b" stroke-width="5" stroke-linejoin="round"/><path id="sh" fill="#f2b233"/></g></svg></button>
+<div class="snow" id="snow1" aria-hidden="true"></div><div class="snow" id="snow2" aria-hidden="true"></div>
+<div id="text" aria-live="polite"><p id="hint" class="off"></p>
+<div id="greet"><h1 id="hi"></h1><p id="msg"></p><p id="from">Alles Liebe,</p><p id="name"></p></div></div>
+<form id="f">
+<h2>Wie heißt du?</h2>
+<label>Dein Name<input id="me" maxlength="30" autocomplete="off" placeholder="Dein Vorname"></label>
+<label>Für wen? (optional)<input id="to" maxlength="30" autocomplete="off" placeholder="z. B. Mama"></label>
+<label>Gruß<select id="txt"></select></label>
+<p id="err" role="alert" hidden>Trag bitte zuerst deinen Namen ein.</p>
+<button class="wa" id="go">Animation erstellen</button>
+</form>
+<div id="acts" hidden>
+<div class="two"><a class="wa" id="wa" target="_blank" rel="noopener">Per WhatsApp verschicken</a><button class="wa" id="new">Für jemand anderen erstellen</button></div>
+<button class="wa" id="own">Eigenen Gruß erstellen</button>
+<div><button id="copy">Link kopieren</button><button id="again">Noch einmal</button><button id="edit">Ändern</button></div>
+</div>
+</section>
+</main>
+<footer><p id="link" hidden></p><p>Die Namen stehen nur im Link, gespeichert wird nichts.</p>Weihnachtsgruß · Version 3.2 · Build 7</footer>
+<script>
+{
+const BASE='https://kyuno97.github.io/weihnachtsgruss/';
+const T=['Ich wünsche dir ruhige Feiertage, gutes Essen und Zeit für die Menschen, die dir wichtig sind.','Ich wünsche euch allen ein gemütliches Fest und einen guten Rutsch ins neue Jahr!','Danke für die gute Zusammenarbeit. Schöne Feiertage und komm gut ins neue Jahr!','Lass es dir gut gehen, iss ein Plätzchen für mich mit und rutsch gut rüber!'];
+const N=['Ruhig und herzlich','Für die ganze Familie','Für Kollegen','Locker'];
+const $=i=>document.getElementById(i),scene=$('scene'),star=$('star'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=i=>{const v=Math.sin(i*127.1+3)*43758.5;return v-Math.floor(v)},R=(a,b)=>a+Math.random()*(b-a);
+// Hash darf nur Buchstaben, Ziffern und Bindestriche enthalten
+const enc=s=>[...s].map(c=>/[A-Za-z0-9]/.test(c)?c:'-'+c.codePointAt(0).toString(16)+'-').join('');
+const dec=s=>s.replace(/-([0-9a-f]{1,6})-/g,(m,h)=>{const n=parseInt(h,16);return n<0x110000?String.fromCodePoint(n):''});
+$('txt').innerHTML=N.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+
+// Stern: regelmäßig und exakt um 0/0, damit der Schein mittig sitzt
+const pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/5;return `${(Math.cos(a)*r).toFixed(2)} ${(Math.sin(a)*r).toFixed(2)}`},rr=i=>i%2?11:24;
+$('sp').setAttribute('d','M'+Array.from({length:10},(_,i)=>pt(i,rr(i))).join('L')+'Z');
+$('sh').setAttribute('d',[0,2,4,6,8].map(i=>`M0 0L${pt(i,24)}L${pt(i+1,11)}Z`).join(''));
+
+// Baumschmuck
+const D=[];
+[[112,112,152,136,192,108],[94,172,150,206,214,168],[74,230,150,266,232,226]].forEach(([a,b,c,d,e,g],k)=>{const n=13+k*5;for(let i=0;i<=n;i++){const t=i/n,u=1-t;D.push([u*u*a+2*u*t*c+t*t*e,u*u*b+2*u*t*d+t*t*g,2.8,'#ffd66b',''])}});
+[[137,92],[166,114],[126,146],[176,150],[106,206],[146,212],[196,206],[104,238],[178,246],[214,240]].forEach(([x,y],i)=>D.push([x,y,10,['#c8293a','#3aa6a4','#e9a13b'][i%3],'k']));
+[[150,68],[158,92],[136,112],[182,122],[150,154],[104,170],[196,176],[124,186],[172,186],[84,218],[126,226],[166,224],[218,216],[140,248],[72,241],[230,241]].forEach(([x,y],i)=>D.push([x,y,5,['#fff1c2','#ff7a7a','#9ff0dc'][i%3],i%2?'l':'l b']));
+$('deco').innerHTML=D.map(([x,y,r,c,k])=>`<g class="d ${k}" data-y="${y+(x-150)*.06}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${k==='k'?`<circle cx="${x-3}" cy="${y-4}" r="3" fill="#fff" opacity=".75"/>`:''}</g>`).join('');
+const deco=[...document.querySelectorAll('.d')];
+const dress=y=>deco.forEach(e=>{if(+e.dataset.y>=y)e.classList.add('on')});
+
+// Himmel, Wald, Schnee
+const dots=(n,o,a,b)=>Array.from({length:n},(_,i)=>`<circle cx="${rnd(i+o)*400}" cy="${rnd(i+o+999)*390}" r="${a+rnd(i+o+500)*b}" opacity="${.45+rnd(i+o+700)*.55}"/>`).join('');
+$('s1').innerHTML=dots(40,0,.6,1);
+$('s2').innerHTML=dots(150,2000,.7,1.4)+Array.from({length:16},(_,i)=>`<path transform="translate(${rnd(i+50)*400} ${rnd(i+80)*380}) scale(${.5+rnd(i+20)*.6})" d="M0-9L1.500-1.500 9 0 1.500 1.500 0 9-1.500 1.500-9 0-1.500-1.500z" fill="#ffeeb5"/>`).join('');
+$('wald').innerHTML=[[-14,440,60],[86,448,54],[128,440,66],[180,456,58],[226,444,68],[276,440,56],[366,410,62],[84,480,74],[262,470,78]].map(([x,y,w])=>`<use href="#fir" x="${x}" y="${y}" width="${w}" height="${w*1.5}"/>`).join('');
+const flakes=(n,m,o)=>Array.from({length:n},(_,i)=>{const s=3+rnd(i+o)*5;return `<i style="left:${rnd(i+o+40)*100}%;width:${s}px;height:${s}px;animation-duration:${8+rnd(i+o+9)*7}s;animation-delay:-${rnd(i+o+70)*15}s"></i>`}).join('')+Array.from({length:m},(_,i)=>`<b style="left:${rnd(i+o+11)*97}%;font-size:${15+rnd(i+o+5)*16}px;animation-duration:${10+rnd(i+o+3)*6}s;animation-delay:-${rnd(i+o+8)*16}s">\u2744\uFE0E</b>`).join('');
+if(!calm){$('snow1').innerHTML=flakes(24,3,0);$('snow2').innerHTML=flakes(95,18,3000)}
+
+// Leuchtspur: eine Zeichenfläche hinter, eine vor dem Baum
+const cv=[$('b0'),$('b1')],cx=cv.map(c=>c.getContext('2d'));let W=0,H=0,parts=[],raf=0,last=0;
+const glow=document.createElement('canvas');glow.width=glow.height=64;{const g=glow.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,248,205,1)');q.addColorStop(.25,'rgba(255,220,110,.75)');q.addColorStop(1,'rgba(255,190,60,0)');g.fillStyle=q;g.fillRect(0,0,64,64)}
+const spark=(x,y,b,v)=>parts.push({x,y,b,k:1,vx:R(-v,v),vy:R(-v,v),a:0,L:R(.7,1.7),s:R(3,8)});
+const paint=dt=>{cx.forEach(c=>{c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter'});
+parts=parts.filter(p=>(p.a+=dt)<p.L);
+for(const p of parts){const c=cx[p.b?0:1],q=1-p.a/p.L;if(p.k){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=34*dt;c.globalAlpha=q;const s=p.s*(.6+.4*Math.sin(p.a*18));c.fillStyle='#fff0b0';c.beginPath();c.moveTo(p.x,p.y-s);c.lineTo(p.x+s*.2,p.y-s*.2);c.lineTo(p.x+s,p.y);c.lineTo(p.x+s*.2,p.y+s*.2);c.lineTo(p.x,p.y+s);c.lineTo(p.x-s*.2,p.y+s*.2);c.lineTo(p.x-s,p.y);c.lineTo(p.x-s*.2,p.y-s*.2);c.fill()}else{const s=p.s*(.25+.75*q);c.globalAlpha=q*.42;c.drawImage(glow,p.x-s,p.y-s,s*2,s*2)}}};
+
+// Ablauf: 0 Eingabe, 1 Stern liegt, 2 Flug, 3 Stern oben, 4 Gruß
+let stage=0,mine=false,cur={to:'',me:'',t:0},ft=0,prev=null,pos=[0,0];
+const geo=()=>{const a=scene.getBoundingClientRect(),b=$('box').getBoundingClientRect(),k=b.width/300;return{k,x:b.left-a.left,y:b.top-a.top}};
+const place=(tx,ty,back,s,rot)=>{const g=geo();pos=[g.x+tx*g.k,g.y+ty*g.k];star.style.transform=`translate(${pos[0]}px,${pos[1]}px) scale(${s})`;star.style.zIndex=back?1:4;$('spin').setAttribute('transform',`rotate(${rot})`)};
+const TOP=30,LOW=258,GY=316,sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+const path=t=>{const h=t<.08?0:(t-.08)/.92,y=LOW+(TOP-LOW)*(h*.75+sm(h)*.25),r=(20+(y-TOP)*.44)*Math.min(1,(y-TOP)/34),a=Math.PI/2+h*Math.PI*10,m=sm(t/.14);
+return{x:150+r*Math.cos(a)*m,y:GY+(y+r*.24*Math.sin(a)-GY)*m,back:Math.sin(a)<-.02&&y>TOP+3,h:y}};
+const rest=()=>{if(stage===1)place(150,GY,false,.95,-14);if(stage>2)place(150,TOP,false,Math.max(.8,Math.min(1.1,geo().k)),0)};
+const hint=s=>{if(s)$('hint').textContent=s;$('hint').classList.toggle('off',!s)};
+const go=n=>{stage=n;scene.classList.toggle('top',n>2);scene.classList.toggle('fin',n===4);$('f').hidden=n!==0;star.hidden=n===0;star.disabled=n===2||n===4;
+if(n<2){deco.forEach(e=>e.classList.remove('on'));parts=[]}
+$('acts').hidden=n!==4;$('link').hidden=!(n===4&&mine);
+['wa','new','copy','edit'].forEach(i=>$(i).hidden=!mine);$('own').hidden=mine;
+hint(n===1?(cur.to&&!mine?`${cur.to}, tippe auf den Stern im Schnee`:'Tippe auf den Stern im Schnee'):n===3?'Tippe noch einmal auf den Stern':'');rest();loop()};
+const loop=()=>{if(!raf&&(stage===2||parts.length)){last=performance.now();raf=requestAnimationFrame(tick)}};
+const tick=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;
+if(stage===2){ft+=dt/8;if(ft>=1){dress(-99);go(3);for(let i=0;i<30;i++)spark(...pos,0,90)}else{const p=path(ft);place(p.x,p.y,p.back,.85,ft*1080);dress(p.h);
+if(prev){const d=Math.hypot(pos[0]-prev[0],pos[1]-prev[1]),n=Math.max(1,Math.ceil(d/3));for(let i=1;i<=n;i++)parts.push({x:prev[0]+(pos[0]-prev[0])*i/n,y:prev[1]+(pos[1]-prev[1])*i/n,b:p.back,a:0,L:2,s:17})}
+if(Math.random()<dt*70)spark(pos[0]+R(-8,8),pos[1]+R(-8,8),p.back,26);prev=[...pos]}}
+paint(dt);if(stage===2||parts.length){raf=requestAnimationFrame(tick)}};
+star.onclick=()=>{if(stage===1){ft=0;prev=null;if(calm){dress(-99);go(3)}else go(2)}else if(stage===3){if(!calm)for(let i=0;i<110;i++)spark(...pos,0,190);go(4)}};
+
+const show=c=>{cur=c;$('hi').textContent=c.to?`Frohe Weihnachten, ${c.to}!`:'Frohe Weihnachten!';$('msg').textContent=T[c.t]||T[0];$('name').textContent=c.me;$('from').hidden=!c.me;
+const u=BASE+'#'+enc(['g',c.t,c.to,c.me,'x'].join('|'));$('link').textContent=u;$('wa').href='https://wa.me/?text='+encodeURIComponent(`${c.to?`Hallo ${c.to}, h`:'H'}ier wartet ein Weihnachtsgruß auf dich: ${u}`)};
+$('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim().replaceAll('|','');$('err').hidden=!!v('me');if(!v('me')){$('me').focus();return}
+document.activeElement?.blur();mine=true;show({to:v('to'),me:v('me'),t:+$('txt').value});go(1);scene.scrollIntoView()};
+$('again').onclick=()=>go(1);
+// Zurück zum Anfang: eigener Name und Grußtext bleiben, Empfänger wird geleert
+$('new').onclick=()=>{$('to').value='';$('err').hidden=true;go(0);scene.scrollIntoView();$('to').focus({preventScroll:true})};$('edit').onclick=$('own').onclick=()=>{mine=true;go(0)};
+$('copy').onclick=async()=>{let s='Link kopiert';try{await navigator.clipboard.writeText($('link').textContent)}catch{s='Link steht unten'}$('copy').textContent=s;setTimeout(()=>$('copy').textContent='Link kopieren',2500)};
+const read=()=>{const p=dec(location.hash.slice(1)).split('|');if(p[0]==='g'){mine=false;show({t:+p[1],to:(p[2]||'').slice(0,30),me:(p[3]||'').slice(0,30)});go(1)}else{mine=true;go(0)}};
+// Breite Bildschirme: Landschaft gespiegelt nach links und rechts fortsetzen
+const fit=()=>{W=scene.clientWidth;H=scene.clientHeight;const q=Math.min(2,devicePixelRatio||1);cv.forEach((c,i)=>{c.width=W*q;c.height=H*q;cx[i].setTransform(q,0,0,q,0,0)});
+const w=Math.max(400,Math.min(4000,800*W/H)),n=Math.ceil((w/2-200)/400);$('bg').setAttribute('viewBox',`${200-w/2} 0 ${w} 800`);let h='';for(let k=1;k<=n;k++)for(const x of[k,-k])h+=`<use href="#land" transform="${k%2?`translate(${(x+1)*400} 0) scale(-1 1)`:`translate(${x*400} 0)`}"/>`;$('copies').innerHTML=h;rest()};
+addEventListener('resize',fit);addEventListener('hashchange',read);fit();read();
+}
+</script>
+</body>
+</html>
